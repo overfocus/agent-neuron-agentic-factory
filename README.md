@@ -15,16 +15,15 @@ Here a task is planned by one job, approved by a person, built by `autocode`,
 reviewed by three coders, approved again and merged.
 
 ```mermaid
-flowchart LR
-    task(["task"]) --> sp["start-plan"] --> plan["plan<br/>af run job"]
-    plan --> you1{{"a person<br/>reads the plan"}}
-    you1 -->|"write what to change"| sp
-    you1 -->|approve| sb["start-build"] --> build["build<br/>af run autocode"]
-    build --> sr["start-reviews"]
-    sr --> r0["review-0<br/>claude"] --> tally["tally<br/>2 of 3"]
-    sr --> r1["review-1<br/>opencode"] --> tally
-    sr --> r2["review-2<br/>codex"] --> tally
-    tally --> you2{{"a person<br/>decides the merge"}} --> merge["merge<br/>local, never pushed"]
+flowchart TD
+    task(["task"]) --> plan["plan: af run job"]
+    plan --> you1{{"a person reads the plan"}}
+    you1 -->|"write what to change"| plan
+    you1 -->|approve| build["build: af run autocode"]
+    build --> r0["review: claude"] & r1["review: opencode"] & r2["review: codex"]
+    r0 & r1 & r2 --> tally["tally: 2 of 3 must approve"]
+    tally --> you2{{"a person decides the merge"}}
+    you2 --> merge["merge: local, never pushed"]
 ```
 
 Anything that fails, or a person who says stop, ends the task with the reason.
