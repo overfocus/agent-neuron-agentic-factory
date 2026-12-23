@@ -1,0 +1,9 @@
+{
+  "plan": { "provider": "claude", "model": "opus" },
+  "build": { "provider": "claude", "model": "opus" },
+  "reviews": [
+    { "provider": "claude", "model": "opus" },
+    { "provider": "opencode" },
+    { "provider": "codex" }
+  ]
+}

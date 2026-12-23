@@ -1,0 +1,14 @@
+{
+  "name": "agent-neuron-agentic-factory",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An agent-neuron network that decides, over agentic_factory jobs that last: plan, approve, build, three reviews, approve, merge.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node --test --test-concurrency=4 test/*.test.mjs",
+    "ask": "node bin/factory.mjs ask",
+    "pin": "node bin/factory.mjs pin"
+  }
+}
