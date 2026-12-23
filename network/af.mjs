@@ -137,8 +137,8 @@ async function cancel(id) {
 }
 
 /**
- * Why a completed workflow still did not do its work, or ''. `af` exits 0 for a
- * job whose every try failed: the outcome says so, not the exit code.
+ * Why a completed workflow still did not do its work, or ''. A job whose coder
+ * reports `partial` completes like any other: the verdict says so, not the exit code.
  */
 export function problem(result) {
   if (result.gate) return result.gate.green ? '' : 'the final gate is red';

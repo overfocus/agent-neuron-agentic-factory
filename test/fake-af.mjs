@@ -7,7 +7,8 @@
 //
 // It keeps the real one's sharp edges (agentic_factory at the commit in AGENTIC_FACTORY):
 //   - `run` with the id of a running workflow is an error; with a closed one's it starts over
-//   - a job whose every try failed is COMPLETED, and `result` exits 0 for it
+//   - a job asked for structured output whose every try failed is FAILED, and `result` says only
+//     "Workflow execution failed"; one whose coder says `partial` is COMPLETED
 //   - codex refuses a tool list
 //   - autocode leaves the checkout on its branch
 import { execFileSync } from 'node:child_process';
@@ -59,9 +60,8 @@ if (args[0] === 'list') {
     result = { branch, commits: [], test_findings: [], spend: { cost_usd: 2, unknown: 0 }, gate: { green: s.green ?? true } };
   } else {
     const output = s.output ?? (stage === 'plan' ? { summary: 'a plan', spec: `spec of: ${args.at(-1).match(/The change: (.*)/)[1]}` } : { approve: true, findings: [] });
-    result = s.fail
-      ? { session_id: 's', result: null, failure: s.fail, report: { verdict: 'failed' }, output: null }
-      : { session_id: 's', result: { cost_usd: 0.5, usage_known: s.usageKnown ?? true }, failure: '', report: { verdict: s.verdict, not_done: [] }, output };
+    if (!opt('structured-output')) fail('the adapter must ask for structured output');
+    result = { session_id: 's', result: { cost_usd: 0.5, usage_known: s.usageKnown ?? true }, failure: '', report: { verdict: s.verdict, not_done: [] }, output };
   }
   save({ id, status: 'RUNNING', end: s.end ?? 'COMPLETED', doneAt: Date.now() + s.ms, result });
   console.log(id);

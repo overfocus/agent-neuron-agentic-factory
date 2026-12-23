@@ -8,6 +8,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "check": "node --test --test-concurrency=4 test/*.test.mjs",
+    "demo": "node bin/demo.mjs",
     "ask": "node bin/factory.mjs ask",
     "pin": "node bin/factory.mjs pin"
   }
