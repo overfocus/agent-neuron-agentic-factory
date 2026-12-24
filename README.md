@@ -38,7 +38,7 @@ Anything that fails, or a person who says stop, ends the task with the reason.
 No Temporal, no model, no account. You need git, Node 22 and a Rust toolchain:
 
 ```sh
-cargo install --git https://github.com/overfocus/agent-neuron --rev e2570f65d445b8c426b32d1620feb605fcb228c3 --locked agent-neuron-engine-rs
+cargo install --git https://github.com/overfocus/agent-neuron --rev eab96177dca5df3e3fd209227939edb24dc3bdb5 --locked agent-neuron-engine-rs
 git clone https://github.com/overfocus/agent-neuron-agentic-factory && cd agent-neuron-agentic-factory
 npm run demo              # prints a local page, where you answer the plan and the merge
 npm run demo -- --auto    # answers itself, in about ten seconds
